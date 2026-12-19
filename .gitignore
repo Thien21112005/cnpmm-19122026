@@ -28,6 +28,7 @@ logs/
 
 # Local assignment & agent workspace files (not for remote repo)
 .agents/
+img/
 *.pdf
 *.docx
 ~$*.docx
