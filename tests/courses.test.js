@@ -84,6 +84,15 @@ describe('GET /api/courses/search', () => {
     assert.equal(res.body.success, false);
     assert.equal(res.body.error.code, 'INVALID_SEARCH_QUERY');
   });
+
+  it('returns 400 when search query exceeds 100 characters', async () => {
+    const longQuery = 'a'.repeat(101);
+    const res = await request(app).get(`/api/courses/search?name=${longQuery}`);
+
+    assert.equal(res.status, 400);
+    assert.equal(res.body.success, false);
+    assert.equal(res.body.error.code, 'INVALID_SEARCH_QUERY');
+  });
 });
 
 describe('GET /api/courses/:id', () => {
@@ -114,5 +123,30 @@ describe('GET /api/courses/:id', () => {
     assert.equal(res.status, 400);
     assert.equal(res.body.success, false);
     assert.equal(res.body.error.code, 'INVALID_COURSE_ID');
+  });
+
+  it('returns 400 when id exceeds Number.MAX_SAFE_INTEGER', async () => {
+    const res = await request(app).get('/api/courses/999999999999999999999');
+
+    assert.equal(res.status, 400);
+    assert.equal(res.body.success, false);
+    assert.equal(res.body.error.code, 'INVALID_COURSE_ID');
+  });
+});
+
+describe('Security headers & unknown routes', () => {
+  it('sets helmet security headers and omits x-powered-by', async () => {
+    const res = await request(app).get('/health');
+
+    assert.equal(res.headers['x-powered-by'], undefined);
+    assert.equal(res.headers['x-content-type-options'], 'nosniff');
+  });
+
+  it('returns 404 with structured JSON for unknown routes', async () => {
+    const res = await request(app).get('/api/unknown');
+
+    assert.equal(res.status, 404);
+    assert.equal(res.body.success, false);
+    assert.equal(res.body.error.code, 'ROUTE_NOT_FOUND');
   });
 });

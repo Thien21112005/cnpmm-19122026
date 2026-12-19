@@ -1,5 +1,7 @@
 const courses = require('../data/courses.data');
 
+const MAX_SEARCH_LENGTH = 100;
+
 function parseStatusFilter(rawStatus) {
   if (rawStatus === undefined) {
     return { valid: true, value: undefined };
@@ -48,12 +50,12 @@ function searchCourses(req, res) {
   const rawName = req.query.name;
   const keyword = typeof rawName === 'string' ? rawName.trim() : '';
 
-  if (!keyword) {
+  if (!keyword || keyword.length > MAX_SEARCH_LENGTH) {
     return res.status(400).json({
       success: false,
       error: {
         code: 'INVALID_SEARCH_QUERY',
-        message: 'Query parameter "name" is required and must not be empty',
+        message: `Query parameter "name" is required and must be at most ${MAX_SEARCH_LENGTH} characters`,
       },
     });
   }
@@ -73,17 +75,18 @@ function searchCourses(req, res) {
 
 function getCourseById(req, res) {
   const rawId = req.params.id;
-  if (!/^[1-9]\d*$/.test(rawId)) {
+  const courseId = /^[1-9]\d*$/.test(rawId) ? Number(rawId) : NaN;
+
+  if (!Number.isSafeInteger(courseId)) {
     return res.status(400).json({
       success: false,
       error: {
         code: 'INVALID_COURSE_ID',
-        message: 'Course id must be a positive integer',
+        message: 'Course id must be a positive safe integer',
       },
     });
   }
 
-  const courseId = Number(rawId);
   const course = courses.find((item) => item.id === courseId);
 
   if (!course) {
