@@ -1,149 +1,275 @@
 {
   "info": {
     "name": "CNPMM-Buoi14-Training-Center-API",
-    "description": "Postman v2.1 collection formatted for Apidog import. All path/query values are concrete literals (no :id / {{id}} placeholders). Change collection variable baseUrl between http://localhost:3000 and your Render URL.",
+    "description": "Postman v2.1 collection ready for Apidog import. Concrete URLs and literal path/query values (no :id / {{id}} / {{baseUrl}} placeholders required).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
-  "variable": [
-    {
-      "key": "baseUrl",
-      "value": "http://localhost:3000",
-      "type": "string"
-    }
-  ],
   "item": [
     {
       "name": "Bai1",
-      "description": "Bo API chup minh chung theo thu tu Muc 1.1 -> 1.9 trong file bao cao",
+      "description": "Toan bo API chup minh chung cho Phan 1 (Localhost) va Phan 3 (Render)",
       "item": [
         {
-          "name": "1.1. GET /health - Kiem tra trang thai Server (200)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/health",
-              "host": ["{{baseUrl}}"],
-              "path": ["health"]
-            }
-          }
-        },
-        {
-          "name": "1.2. GET /api/center - Thong tin trung tam (200)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/api/center",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "center"]
-            }
-          }
-        },
-        {
-          "name": "1.3. GET /api/courses - Danh sach tat ca khoa hoc (200)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/api/courses",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "courses"]
-            }
-          }
-        },
-        {
-          "name": "1.4. GET /api/courses?status=true - Loc khoa hoc dang mo (200)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/api/courses?status=true",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "courses"],
-              "query": [
-                {
-                  "key": "status",
-                  "value": "true",
-                  "disabled": false
+          "name": "Phan1-Localhost",
+          "item": [
+            {
+              "name": "1.1. GET /health - Kiem tra trang thai Server (200)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/health",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["health"]
                 }
-              ]
-            }
-          }
-        },
-        {
-          "name": "1.5. GET /api/courses/1 - Chi tiet khoa hoc ton tai (200)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/api/courses/1",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "courses", "1"]
-            }
-          }
-        },
-        {
-          "name": "1.6. GET /api/courses/999 - Khong tim thay khoa hoc (404)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/api/courses/999",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "courses", "999"]
-            }
-          }
-        },
-        {
-          "name": "1.7. GET /api/courses/abc - Ma khoa hoc khong hop le (400)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/api/courses/abc",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "courses", "abc"]
-            }
-          }
-        },
-        {
-          "name": "1.8. GET /api/courses/search?name=React - Tim kiem theo ten (200)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/api/courses/search?name=React",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "courses", "search"],
-              "query": [
-                {
-                  "key": "name",
-                  "value": "React",
-                  "disabled": false
+              }
+            },
+            {
+              "name": "1.2. GET /api/center - Thong tin trung tam (200)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/center",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["api", "center"]
                 }
-              ]
+              }
+            },
+            {
+              "name": "1.3. GET /api/courses - Danh sach tat ca khoa hoc (200)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/courses",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["api", "courses"]
+                }
+              }
+            },
+            {
+              "name": "1.4. GET /api/courses?status=true - Loc khoa hoc dang mo (200)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/courses?status=true",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["api", "courses"],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "true",
+                      "disabled": false
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "1.5. GET /api/courses/1 - Chi tiet khoa hoc ton tai (200)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/courses/1",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["api", "courses", "1"]
+                }
+              }
+            },
+            {
+              "name": "1.6. GET /api/courses/999 - Khong tim thay khoa hoc (404)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/courses/999",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["api", "courses", "999"]
+                }
+              }
+            },
+            {
+              "name": "1.7. GET /api/courses/abc - Ma khoa hoc khong hop le (400)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/courses/abc",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["api", "courses", "abc"]
+                }
+              }
+            },
+            {
+              "name": "1.8. GET /api/courses/search?name=React - Tim kiem theo ten (200)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/courses/search?name=React",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["api", "courses", "search"],
+                  "query": [
+                    {
+                      "key": "name",
+                      "value": "React",
+                      "disabled": false
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "1.9. GET /api/courses/search?name=react - Tim kiem khong phan biet hoa thuong (200)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/courses/search?name=react",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["api", "courses", "search"],
+                  "query": [
+                    {
+                      "key": "name",
+                      "value": "react",
+                      "disabled": false
+                    }
+                  ]
+                }
+              }
             }
-          }
+          ]
         },
         {
-          "name": "1.9. GET /api/courses/search?name=react - Tim kiem khong phan biet hoa thuong (200)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/api/courses/search?name=react",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "courses", "search"],
-              "query": [
-                {
-                  "key": "name",
-                  "value": "react",
-                  "disabled": false
+          "name": "Phan3-Render",
+          "item": [
+            {
+              "name": "3.1. GET /health - Render Live (200)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://training-center-api-yxik.onrender.com/health",
+                  "protocol": "https",
+                  "host": ["training-center-api-yxik", "onrender", "com"],
+                  "path": ["health"]
                 }
-              ]
+              }
+            },
+            {
+              "name": "3.2. GET /api/center - Render Live (200)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://training-center-api-yxik.onrender.com/api/center",
+                  "protocol": "https",
+                  "host": ["training-center-api-yxik", "onrender", "com"],
+                  "path": ["api", "center"]
+                }
+              }
+            },
+            {
+              "name": "3.3a. GET /api/courses - Render Tat ca khoa hoc (200)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://training-center-api-yxik.onrender.com/api/courses",
+                  "protocol": "https",
+                  "host": ["training-center-api-yxik", "onrender", "com"],
+                  "path": ["api", "courses"]
+                }
+              }
+            },
+            {
+              "name": "3.3b. GET /api/courses?status=true - Render Loc khoa hoc dang mo (200)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://training-center-api-yxik.onrender.com/api/courses?status=true",
+                  "protocol": "https",
+                  "host": ["training-center-api-yxik", "onrender", "com"],
+                  "path": ["api", "courses"],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "true",
+                      "disabled": false
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "3.4a. GET /api/courses/1 - Render Chi tiet khoa hoc (200)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://training-center-api-yxik.onrender.com/api/courses/1",
+                  "protocol": "https",
+                  "host": ["training-center-api-yxik", "onrender", "com"],
+                  "path": ["api", "courses", "1"]
+                }
+              }
+            },
+            {
+              "name": "3.4b. GET /api/courses/999 - Render Khong tim thay khoa hoc (404)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://training-center-api-yxik.onrender.com/api/courses/999",
+                  "protocol": "https",
+                  "host": ["training-center-api-yxik", "onrender", "com"],
+                  "path": ["api", "courses", "999"]
+                }
+              }
+            },
+            {
+              "name": "3.5. GET /api/courses/search?name=React - Render Tim kiem khoa hoc (200)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "https://training-center-api-yxik.onrender.com/api/courses/search?name=React",
+                  "protocol": "https",
+                  "host": ["training-center-api-yxik", "onrender", "com"],
+                  "path": ["api", "courses", "search"],
+                  "query": [
+                    {
+                      "key": "name",
+                      "value": "React",
+                      "disabled": false
+                    }
+                  ]
+                }
+              }
             }
-          }
+          ]
         }
       ]
     }

@@ -151,7 +151,10 @@ curl http://localhost:3000/health
    - **Runtime**: `Docker` (uses `./Dockerfile`) or `Node` (`npm install` / `npm start`)
    - **Health Check Path**: `/health`
    - **Environment Variables**: `NODE_ENV=production`
-3. Once live, verify endpoints against `https://<your-service>.onrender.com`.
+3. Live production instance: `https://training-center-api-yxik.onrender.com`
+   - Health check: `https://training-center-api-yxik.onrender.com/health`
+   - Center info: `https://training-center-api-yxik.onrender.com/api/center`
+   - Courses: `https://training-center-api-yxik.onrender.com/api/courses`
 
 ---
 
