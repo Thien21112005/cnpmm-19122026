@@ -71,7 +71,39 @@ function searchCourses(req, res) {
   });
 }
 
+function getCourseById(req, res) {
+  const rawId = req.params.id;
+  if (!/^[1-9]\d*$/.test(rawId)) {
+    return res.status(400).json({
+      success: false,
+      error: {
+        code: 'INVALID_COURSE_ID',
+        message: 'Course id must be a positive integer',
+      },
+    });
+  }
+
+  const courseId = Number(rawId);
+  const course = courses.find((item) => item.id === courseId);
+
+  if (!course) {
+    return res.status(404).json({
+      success: false,
+      error: {
+        code: 'COURSE_NOT_FOUND',
+        message: `Course with id ${courseId} not found`,
+      },
+    });
+  }
+
+  return res.status(200).json({
+    success: true,
+    data: course,
+  });
+}
+
 module.exports = {
   getCourses,
   searchCourses,
+  getCourseById,
 };

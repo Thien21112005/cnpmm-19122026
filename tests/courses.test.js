@@ -85,3 +85,34 @@ describe('GET /api/courses/search', () => {
     assert.equal(res.body.error.code, 'INVALID_SEARCH_QUERY');
   });
 });
+
+describe('GET /api/courses/:id', () => {
+  it('returns 200 with course details when course exists', async () => {
+    const res = await request(app).get('/api/courses/1');
+
+    assert.equal(res.status, 200);
+    assert.equal(res.body.success, true);
+    assert.equal(res.body.data.id, 1);
+    assert.equal(typeof res.body.data.courseName, 'string');
+    assert.equal(typeof res.body.data.duration, 'number');
+    assert.equal(typeof res.body.data.tuition, 'number');
+    assert.equal(typeof res.body.data.description, 'string');
+    assert.equal(typeof res.body.data.status, 'boolean');
+  });
+
+  it('returns 404 with structured error when course does not exist', async () => {
+    const res = await request(app).get('/api/courses/999');
+
+    assert.equal(res.status, 404);
+    assert.equal(res.body.success, false);
+    assert.equal(res.body.error.code, 'COURSE_NOT_FOUND');
+  });
+
+  it('returns 400 when id is not a positive integer', async () => {
+    const res = await request(app).get('/api/courses/abc');
+
+    assert.equal(res.status, 400);
+    assert.equal(res.body.success, false);
+    assert.equal(res.body.error.code, 'INVALID_COURSE_ID');
+  });
+});
