@@ -1,0 +1,140 @@
+{
+  "info": {
+    "name": "Training Center REST API",
+    "description": "Postman collection for IT Training Center Backend API (Node.js + Express)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check - GET /health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "2. Training Center Info - GET /api/center",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/center",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "center"]
+        }
+      }
+    },
+    {
+      "name": "3.1 List All Courses - GET /api/courses",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses"]
+        }
+      }
+    },
+    {
+      "name": "3.2 Filter Open Courses - GET /api/courses?status=true",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses?status=true",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses"],
+          "query": [{ "key": "status", "value": "true" }]
+        }
+      }
+    },
+    {
+      "name": "3.3 Filter Closed Courses - GET /api/courses?status=false",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses?status=false",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses"],
+          "query": [{ "key": "status", "value": "false" }]
+        }
+      }
+    },
+    {
+      "name": "4.1 Course Detail Found - GET /api/courses/1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "1"]
+        }
+      }
+    },
+    {
+      "name": "4.2 Course Detail Not Found - GET /api/courses/999",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/999",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "999"]
+        }
+      }
+    },
+    {
+      "name": "4.3 Course Detail Invalid ID - GET /api/courses/abc",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/abc",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "abc"]
+        }
+      }
+    },
+    {
+      "name": "5.1 Search Courses - GET /api/courses/search?name=React",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/search?name=React",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "search"],
+          "query": [{ "key": "name", "value": "React" }]
+        }
+      }
+    },
+    {
+      "name": "5.2 Search Courses Case-Insensitive - GET /api/courses/search?name=react",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/search?name=react",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "search"],
+          "query": [{ "key": "name", "value": "react" }]
+        }
+      }
+    }
+  ]
+}

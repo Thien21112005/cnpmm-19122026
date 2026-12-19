@@ -1,0 +1,37 @@
+@baseUrl = http://localhost:3000
+
+### 1. Health Check (Chuc nang 1)
+GET {{baseUrl}}/health
+
+### 2. Get Training Center Info (Chuc nang 2)
+GET {{baseUrl}}/api/center
+
+### 3. Get All Courses (Chuc nang 3)
+GET {{baseUrl}}/api/courses
+
+### 4. Filter Open Courses (Chuc nang 3 - status=true)
+GET {{baseUrl}}/api/courses?status=true
+
+### 5. Filter Closed Courses (Chuc nang 3 - status=false)
+GET {{baseUrl}}/api/courses?status=false
+
+### 6. Filter Courses Invalid Status (400 Bad Request)
+GET {{baseUrl}}/api/courses?status=invalid
+
+### 7. Get Course Detail by ID (Chuc nang 4 - 200 OK)
+GET {{baseUrl}}/api/courses/1
+
+### 8. Get Course Detail Not Found (Chuc nang 4 - 404 Not Found)
+GET {{baseUrl}}/api/courses/999
+
+### 9. Get Course Detail Invalid ID (Chuc nang 4 - 400 Bad Request)
+GET {{baseUrl}}/api/courses/abc
+
+### 10. Search Courses by Name (Chuc nang 5 - Case-insensitive)
+GET {{baseUrl}}/api/courses/search?name=React
+
+### 11. Search Courses No Match (Chuc nang 5 - Empty list)
+GET {{baseUrl}}/api/courses/search?name=COBOL
+
+### 12. Search Courses Missing Name (Chuc nang 5 - 400 Bad Request)
+GET {{baseUrl}}/api/courses/search?name=

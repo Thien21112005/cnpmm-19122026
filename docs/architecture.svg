@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" width="960" height="220" role="img" aria-label="Request Processing Architecture">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0284C7"/>
+    </marker>
+  </defs>
+  <rect width="960" height="220" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <g font-family="Segoe UI, Inter, Arial, sans-serif">
+    <rect x="28" y="68" width="144" height="84" rx="10" fill="#1E293B"/>
+    <text x="100" y="104" text-anchor="middle" fill="#F8FAFC" font-size="14" font-weight="600">HTTP Client</text>
+    <text x="100" y="126" text-anchor="middle" fill="#94A3B8" font-size="12">Postman / Browser</text>
+
+    <line x1="172" y1="110" x2="218" y2="110" stroke="#0284C7" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="224" y="54" width="186" height="112" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"/>
+    <text x="317" y="84" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="700">Express App</text>
+    <text x="317" y="108" text-anchor="middle" fill="#475569" font-size="12">Helmet Security Headers</text>
+    <text x="317" y="128" text-anchor="middle" fill="#475569" font-size="12">CORS + JSON Parser</text>
+    <text x="317" y="148" text-anchor="middle" fill="#475569" font-size="12">Error &amp; 404 Middleware</text>
+
+    <line x1="410" y1="110" x2="456" y2="110" stroke="#0284C7" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="462" y="54" width="214" height="112" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"/>
+    <text x="569" y="84" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="700">Routes &amp; Controllers</text>
+    <text x="569" y="108" text-anchor="middle" fill="#475569" font-size="12">/health  |  /api/center</text>
+    <text x="569" y="128" text-anchor="middle" fill="#475569" font-size="12">/api/courses/search</text>
+    <text x="569" y="148" text-anchor="middle" fill="#475569" font-size="12">/api/courses  |  /:id</text>
+
+    <line x1="676" y1="110" x2="722" y2="110" stroke="#0284C7" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="728" y="68" width="204" height="84" rx="10" fill="#0F172A"/>
+    <text x="830" y="104" text-anchor="middle" fill="#F8FAFC" font-size="14" font-weight="600">In-Memory Data Layer</text>
+    <text x="830" y="126" text-anchor="middle" fill="#38BDF8" font-size="12">center.data.js / courses.data.js</text>
+  </g>
+</svg>
