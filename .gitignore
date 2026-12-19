@@ -29,6 +29,7 @@ logs/
 # Local assignment & agent workspace files (not for remote repo)
 .agents/
 img/
+23110154-NguyenNgocThien/
 *.pdf
 *.docx
 ~$*.docx
