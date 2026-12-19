@@ -1,0 +1,53 @@
+const { describe, it } = require('node:test');
+const assert = require('node:assert/strict');
+const request = require('supertest');
+const app = require('../src/app');
+
+describe('GET /api/courses', () => {
+  it('returns 200 with all courses and all required fields', async () => {
+    const res = await request(app).get('/api/courses');
+
+    assert.equal(res.status, 200);
+    assert.equal(res.body.success, true);
+    assert.ok(Array.isArray(res.body.data));
+    assert.ok(res.body.data.length >= 6);
+    assert.equal(res.body.total, res.body.data.length);
+
+    for (const course of res.body.data) {
+      assert.equal(typeof course.id, 'number');
+      assert.equal(typeof course.courseName, 'string');
+      assert.equal(typeof course.duration, 'number');
+      assert.equal(typeof course.tuition, 'number');
+      assert.equal(typeof course.description, 'string');
+      assert.equal(typeof course.status, 'boolean');
+    }
+  });
+
+  it('filters only open courses when ?status=true is provided', async () => {
+    const res = await request(app).get('/api/courses?status=true');
+
+    assert.equal(res.status, 200);
+    assert.equal(res.body.success, true);
+    assert.ok(res.body.data.length > 0);
+    assert.equal(res.body.total, res.body.data.length);
+    assert.ok(res.body.data.every((course) => course.status === true));
+  });
+
+  it('filters only closed courses when ?status=false is provided', async () => {
+    const res = await request(app).get('/api/courses?status=false');
+
+    assert.equal(res.status, 200);
+    assert.equal(res.body.success, true);
+    assert.ok(res.body.data.length > 0);
+    assert.equal(res.body.total, res.body.data.length);
+    assert.ok(res.body.data.every((course) => course.status === false));
+  });
+
+  it('returns 400 when status query parameter is invalid', async () => {
+    const res = await request(app).get('/api/courses?status=invalid');
+
+    assert.equal(res.status, 400);
+    assert.equal(res.body.success, false);
+    assert.equal(res.body.error.code, 'INVALID_STATUS_FILTER');
+  });
+});
