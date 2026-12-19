@@ -1,7 +1,7 @@
 {
   "info": {
-    "name": "Training Center REST API",
-    "description": "Postman collection for IT Training Center Backend API (Node.js + Express)",
+    "name": "CNPMM-Buoi14-Training-Center-API",
+    "description": "Postman v2.1 collection formatted for Apidog import. All path/query values are concrete literals (no :id / {{id}} placeholders). Change collection variable baseUrl between http://localhost:3000 and your Render URL.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -13,128 +13,139 @@
   ],
   "item": [
     {
-      "name": "1. Health Check - GET /health",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/health",
-          "host": ["{{baseUrl}}"],
-          "path": ["health"]
+      "name": "Bai1",
+      "description": "Bo API chup minh chung theo thu tu Muc 1.1 -> 1.9 trong file bao cao",
+      "item": [
+        {
+          "name": "1.1. GET /health - Kiem tra trang thai Server (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            }
+          }
+        },
+        {
+          "name": "1.2. GET /api/center - Thong tin trung tam (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/center",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "center"]
+            }
+          }
+        },
+        {
+          "name": "1.3. GET /api/courses - Danh sach tat ca khoa hoc (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "courses"]
+            }
+          }
+        },
+        {
+          "name": "1.4. GET /api/courses?status=true - Loc khoa hoc dang mo (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses?status=true",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "courses"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "true",
+                  "disabled": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "1.5. GET /api/courses/1 - Chi tiet khoa hoc ton tai (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "courses", "1"]
+            }
+          }
+        },
+        {
+          "name": "1.6. GET /api/courses/999 - Khong tim thay khoa hoc (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "courses", "999"]
+            }
+          }
+        },
+        {
+          "name": "1.7. GET /api/courses/abc - Ma khoa hoc khong hop le (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/abc",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "courses", "abc"]
+            }
+          }
+        },
+        {
+          "name": "1.8. GET /api/courses/search?name=React - Tim kiem theo ten (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/search?name=React",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "courses", "search"],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "React",
+                  "disabled": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "1.9. GET /api/courses/search?name=react - Tim kiem khong phan biet hoa thuong (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/courses/search?name=react",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "courses", "search"],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "react",
+                  "disabled": false
+                }
+              ]
+            }
+          }
         }
-      }
-    },
-    {
-      "name": "2. Training Center Info - GET /api/center",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/api/center",
-          "host": ["{{baseUrl}}"],
-          "path": ["api", "center"]
-        }
-      }
-    },
-    {
-      "name": "3.1 List All Courses - GET /api/courses",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/api/courses",
-          "host": ["{{baseUrl}}"],
-          "path": ["api", "courses"]
-        }
-      }
-    },
-    {
-      "name": "3.2 Filter Open Courses - GET /api/courses?status=true",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/api/courses?status=true",
-          "host": ["{{baseUrl}}"],
-          "path": ["api", "courses"],
-          "query": [{ "key": "status", "value": "true" }]
-        }
-      }
-    },
-    {
-      "name": "3.3 Filter Closed Courses - GET /api/courses?status=false",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/api/courses?status=false",
-          "host": ["{{baseUrl}}"],
-          "path": ["api", "courses"],
-          "query": [{ "key": "status", "value": "false" }]
-        }
-      }
-    },
-    {
-      "name": "4.1 Course Detail Found - GET /api/courses/1",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/api/courses/1",
-          "host": ["{{baseUrl}}"],
-          "path": ["api", "courses", "1"]
-        }
-      }
-    },
-    {
-      "name": "4.2 Course Detail Not Found - GET /api/courses/999",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/api/courses/999",
-          "host": ["{{baseUrl}}"],
-          "path": ["api", "courses", "999"]
-        }
-      }
-    },
-    {
-      "name": "4.3 Course Detail Invalid ID - GET /api/courses/abc",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/api/courses/abc",
-          "host": ["{{baseUrl}}"],
-          "path": ["api", "courses", "abc"]
-        }
-      }
-    },
-    {
-      "name": "5.1 Search Courses - GET /api/courses/search?name=React",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/api/courses/search?name=React",
-          "host": ["{{baseUrl}}"],
-          "path": ["api", "courses", "search"],
-          "query": [{ "key": "name", "value": "React" }]
-        }
-      }
-    },
-    {
-      "name": "5.2 Search Courses Case-Insensitive - GET /api/courses/search?name=react",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/api/courses/search?name=react",
-          "host": ["{{baseUrl}}"],
-          "path": ["api", "courses", "search"],
-          "query": [{ "key": "name", "value": "react" }]
-        }
-      }
+      ]
     }
   ]
 }
