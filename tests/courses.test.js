@@ -51,3 +51,37 @@ describe('GET /api/courses', () => {
     assert.equal(res.body.error.code, 'INVALID_STATUS_FILTER');
   });
 });
+
+describe('GET /api/courses/search', () => {
+  it('returns matching courses case-insensitively by name', async () => {
+    const res = await request(app).get('/api/courses/search?name=react');
+
+    assert.equal(res.status, 200);
+    assert.equal(res.body.success, true);
+    assert.equal(res.body.query, 'react');
+    assert.ok(res.body.data.length >= 2);
+    assert.equal(res.body.total, res.body.data.length);
+    assert.ok(
+      res.body.data.every((course) =>
+        course.courseName.toLowerCase().includes('react')
+      )
+    );
+  });
+
+  it('returns empty array when no course matches the search term', async () => {
+    const res = await request(app).get('/api/courses/search?name=COBOL999');
+
+    assert.equal(res.status, 200);
+    assert.equal(res.body.success, true);
+    assert.equal(res.body.total, 0);
+    assert.deepEqual(res.body.data, []);
+  });
+
+  it('returns 400 when name query parameter is missing or blank', async () => {
+    const res = await request(app).get('/api/courses/search?name=   ');
+
+    assert.equal(res.status, 400);
+    assert.equal(res.body.success, false);
+    assert.equal(res.body.error.code, 'INVALID_SEARCH_QUERY');
+  });
+});

@@ -44,6 +44,34 @@ function getCourses(req, res) {
   });
 }
 
+function searchCourses(req, res) {
+  const rawName = req.query.name;
+  const keyword = typeof rawName === 'string' ? rawName.trim() : '';
+
+  if (!keyword) {
+    return res.status(400).json({
+      success: false,
+      error: {
+        code: 'INVALID_SEARCH_QUERY',
+        message: 'Query parameter "name" is required and must not be empty',
+      },
+    });
+  }
+
+  const normalizedKeyword = keyword.toLowerCase();
+  const matches = courses.filter((course) =>
+    course.courseName.toLowerCase().includes(normalizedKeyword)
+  );
+
+  return res.status(200).json({
+    success: true,
+    query: keyword,
+    total: matches.length,
+    data: matches,
+  });
+}
+
 module.exports = {
   getCourses,
+  searchCourses,
 };
