@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
+const healthRoutes = require('./routes/health.routes');
 const { notFoundHandler, errorHandler } = require('./middlewares/error.middleware');
 
 const app = express();
@@ -13,6 +14,8 @@ app.use(
   })
 );
 app.use(express.json({ limit: '10kb' }));
+
+app.use('/health', healthRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
